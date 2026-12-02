@@ -338,6 +338,30 @@ footer {
     opacity: 0;
   }
 }
+
+/* CAKE CUTTING + PANDA BAND + FINAL QUESTION */
+#knifeStage, #pandaStage, #audioStage, #likeStage { display:none; }
+#knifeBtn { background:#c8799d; color:white; padding:13px 24px; border-radius:30px; margin:18px 5px; }
+#knife { display:inline-block; font-size:48px; cursor:pointer; transition:transform .8s; }
+#knife.cut { transform:rotate(-48deg) translate(-12px,18px); }
+.cake-cut .cake-body { clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+.cake-cut .cake-body:after {
+  content:""; position:absolute; top:0; left:50%; height:100%; width:5px;
+  background:#fff0f6; transform:rotate(12deg); box-shadow:0 0 5px #d77fa3;
+}
+.panda-band { display:flex; justify-content:center; flex-wrap:wrap; gap:15px; margin:20px auto; }
+.panda { background:#fff3f8; border:1px solid #f4c4d7; border-radius:20px; padding:15px 12px; min-width:115px; animation:pandaDance .55s infinite alternate ease-in-out; }
+.panda:nth-child(even) { animation-delay:.2s; }
+.panda-face { font-size:48px; display:block; }
+.instrument { font-size:30px; display:block; }
+@keyframes pandaDance { to { transform:translateY(-10px) rotate(3deg); } }
+#audioFile { max-width:100%; margin:14px auto; color:#92516f; }
+.audio-controls button { background:#e783aa; color:white; border-radius:25px; padding:12px 20px; margin:6px; }
+#likeStage { position:relative; overflow:hidden; min-height:250px; }
+.choice-btn { padding:13px 30px; border-radius:30px; margin:12px; color:white; background:#e783aa; }
+#noBtn { background:#b77b9a; position:relative; }
+#thankYou { display:none; margin:20px auto; padding:24px; border-radius:22px; background:#ffe4ef; font-size:24px; font-weight:600; color:#d65c91; }
+
 </style>
 </head>
 
@@ -502,6 +526,34 @@ footer {
       Blow out all 5 candles.
     </div>
 
+    <div id="knifeStage">
+      <p>All candles are off! Now let's cut your birthday cake. 🎂</p>
+      <button id="knifeBtn" onclick="cutCake()"><span id="knife">🔪</span> Touch the knife to cut the cake</button>
+    </div>
+
+    <div id="pandaStage">
+      <h2>Surprise! The panda band is here! 🐼🎶</h2>
+      <p>Four little pandas are playing a birthday tune for you!</p>
+      <div class="panda-band">
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🎸</span>Guitar Panda</div>
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🥁</span>Drum Panda</div>
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🎹</span>Piano Panda</div>
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🎺</span>Trumpet Panda</div>
+      </div>
+    </div>
+
+    <div id="audioStage" class="card">
+      <h2>🎵 Add a Special Audio</h2>
+      <p>Choose a song or voice note from your device, then press play.</p>
+      <input id="audioFile" type="file" accept="audio/*">
+      <div class="audio-controls">
+        <button type="button" onclick="toggleAudio()" id="audioToggle">▶ Play</button>
+        <button type="button" onclick="stopAudio()">■ Stop</button>
+      </div>
+      <audio id="birthdayAudio"></audio>
+      <p id="audioStatus">No audio selected yet.</p>
+    </div>
+
     <button class="main-btn" onclick="resetCake()">
       🔥 Light Candles Again
     </button>
@@ -553,6 +605,14 @@ footer {
 
   </div>
 
+</section>
+
+<section class="section" id="likeStage">
+  <h2>💗 Kya Ye tumhe Pasand aaya?</h2>
+  <p>Your answer means a lot to me, Motiii! 🌸</p>
+  <button class="choice-btn" onclick="sayYes()">Yes 💖</button>
+  <button class="choice-btn" id="noBtn" onclick="moveNo()">No 🙈</button>
+  <div id="thankYou">Thank you princess👸💗</div>
 </section>
 
 <footer>
@@ -647,8 +707,9 @@ function blow(candle) {
 
     document.getElementById("cake-text").innerHTML =
       "🎉 All candles are off! 🎉<br>" +
-      "May all your wishes come true, Motiii! 💗";
-
+      "Your wish is on its way, Motiii! 💗";
+    document.getElementById("knifeStage").style.display = "block";
+    document.getElementById("knifeStage").scrollIntoView({behavior:"smooth", block:"center"});
     createHearts(35);
   } else {
 
@@ -667,6 +728,14 @@ function resetCake() {
   });
 
   blown = 0;
+  document.getElementById("knifeStage").style.display = "none";
+  document.getElementById("pandaStage").style.display = "none";
+  document.getElementById("audioStage").style.display = "none";
+  document.getElementById("knife").classList.remove("cut");
+  document.getElementById("knifeBtn").disabled = false;
+  document.getElementById("knifeBtn").innerHTML = '<span id="knife">🔪</span> Touch the knife to cut the cake';
+  document.querySelector(".cake").classList.remove("cake-cut");
+  stopAudio();
 
   document.getElementById("cake-text").innerHTML =
     "Make a wish, Motiii! ✨<br>Blow out all 5 candles.";
@@ -686,6 +755,88 @@ function finalWish() {
     behavior:"smooth",
     block:"center"
   });
+}
+
+
+// CUT THE CAKE, THEN INTRODUCE THE PANDA BAND
+function cutCake() {
+  if (blown !== 5) return;
+  const knife = document.getElementById("knife");
+  knife.classList.add("cut");
+  document.querySelector(".cake").classList.add("cake-cut");
+  document.getElementById("knifeBtn").disabled = true;
+  document.getElementById("knifeBtn").innerText = "Cake cut! 💗";
+  document.getElementById("cake-text").innerHTML = "Yay! The birthday cake is cut! 🍰";
+  createHearts(25);
+  setTimeout(() => {
+    document.getElementById("pandaStage").style.display = "block";
+    document.getElementById("pandaStage").scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(() => {
+      document.getElementById("audioStage").style.display = "block";
+      document.getElementById("audioStage").scrollIntoView({behavior:"smooth", block:"center"});
+    }, 2200);
+  }, 1000);
+}
+
+// LET THE VISITOR ADD AND CONTROL THEIR OWN AUDIO FILE
+let currentAudioUrl = null;
+document.getElementById("audioFile").addEventListener("change", function() {
+  const audio = document.getElementById("birthdayAudio");
+  if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+  if (!this.files || !this.files[0]) return;
+  currentAudioUrl = URL.createObjectURL(this.files[0]);
+  audio.src = currentAudioUrl;
+  document.getElementById("audioStatus").innerText = "Ready: " + this.files[0].name;
+  document.getElementById("audioToggle").innerText = "▶ Play";
+});
+function toggleAudio() {
+  const audio = document.getElementById("birthdayAudio");
+  if (!audio.src) {
+    document.getElementById("audioStatus").innerText = "Please choose an audio file first. 🎵";
+    document.getElementById("audioFile").click();
+    return;
+  }
+  if (audio.paused) {
+    audio.play().then(() => {
+      document.getElementById("audioToggle").innerText = "Ⅱ Pause";
+      document.getElementById("audioStatus").innerText = "Now playing your special audio 💗";
+    }).catch(() => {
+      document.getElementById("audioStatus").innerText = "Audio could not be played. Please choose another file.";
+    });
+  } else {
+    audio.pause();
+    document.getElementById("audioToggle").innerText = "▶ Play";
+    document.getElementById("audioStatus").innerText = "Audio paused.";
+  }
+}
+function stopAudio() {
+  const audio = document.getElementById("birthdayAudio");
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+    document.getElementById("audioToggle").innerText = "▶ Play";
+  }
+}
+document.getElementById("birthdayAudio").addEventListener("ended", () => {
+  document.getElementById("audioToggle").innerText = "▶ Play";
+  document.getElementById("audioStatus").innerText = "Audio finished. Hope you loved it! 💕";
+});
+
+// PLAYFUL NO BUTTON AND HAPPY YES MESSAGE
+function moveNo() {
+  const stage = document.getElementById("likeStage");
+  const btn = document.getElementById("noBtn");
+  const maxX = Math.max(0, stage.clientWidth - btn.offsetWidth - 20);
+  const maxY = Math.max(0, stage.clientHeight - btn.offsetHeight - 20);
+  btn.style.position = "absolute";
+  btn.style.left = (10 + Math.random() * maxX) + "px";
+  btn.style.top = (90 + Math.random() * Math.max(0, maxY - 90)) + "px";
+}
+function sayYes() {
+  document.getElementById("thankYou").style.display = "block";
+  document.getElementById("noBtn").style.display = "none";
+  createHearts(45);
+  document.getElementById("thankYou").scrollIntoView({behavior:"smooth", block:"center"});
 }
 
 // AMBIENT FLOWERS
