@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Motiii ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fff2f7;
+  color: #92516f;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* PIN LOGIN */
+
+#login {
+  min-height: 100vh;
+  background: linear-gradient(145deg,#ffd9e9,#fff3f8,#f7d5e8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-box {
+  background: white;
+  padding: 40px 25px;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 370px;
+  box-shadow: 0 15px 50px #d77fa344;
+}
+
+.login-box h1 {
+  font-family: 'Playfair Display',serif;
+  color: #d65c91;
+  margin: 15px 0;
+  font-size: 35px;
+}
+
+.login-box p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+#pin {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #f4bfd5;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 12px;
+  outline: none;
+  color: #d65c91;
+}
+
+#login button {
+  width: 100%;
+  background: #e783aa;
+  color: white;
+  padding: 14px;
+  border-radius: 30px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+#error {
+  color: #e04479;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* WEBSITE */
+
+#website {
+  display: none;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 55px 20px;
+  background: linear-gradient(145deg,#ffe0eb,#fff4f7,#fce1f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  max-width: 650px;
+  width: 100%;
+}
+
+.flower {
+  font-size: 65px;
+  margin: 20px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+h1 {
+  font-family: 'Playfair Display',serif;
+  color: #d65c91;
+  font-size: clamp(45px,10vw,75px);
+  margin: 15px 0;
+}
+
+.subtitle {
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.card {
+  background: #ffffffd9;
+  border: 1px solid #f6c6d9;
+  border-radius: 28px;
+  padding: 30px 22px;
+  margin-top: 30px;
+  line-height: 2;
+  box-shadow: 0 15px 40px #e7a9c633;
+}
+
+h2 {
+  font-family: 'Playfair Display',serif;
+  color: #d65c91;
+  margin-bottom: 20px;
+}
+
+.section {
+  padding: 65px 20px;
+}
+
+.wishes {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 25px;
+  max-width: 600px;
+  margin: auto;
+  line-height: 2.3;
+  box-shadow: 0 10px 30px #e7a9c622;
+}
+
+.main-btn {
+  background: #e783aa;
+  color: white;
+  padding: 15px 28px;
+  border-radius: 40px;
+  font-size: 15px;
+  margin: 25px 5px;
+  box-shadow: 0 7px 20px #e783aa55;
+}
+
+/* SECRET MESSAGE */
+
+.hidden-message {
+  display: none;
+  background: #ffe4ef;
+  border: 2px dashed #e783aa;
+  border-radius: 25px;
+  padding: 30px 20px;
+  max-width: 600px;
+  margin: 25px auto;
+  line-height: 2;
+  animation: reveal 1s;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CAKE */
+
+.cake-area {
+  background: #fff;
+  border-radius: 25px;
+  padding: 35px 15px;
+  max-width: 550px;
+  margin: auto;
+  box-shadow: 0 10px 30px #e7a9c622;
+}
+
+.cake {
+  position: relative;
+  width: 210px;
+  height: 175px;
+  margin: 35px auto 10px;
+}
+
+.candle-row {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  z-index: 3;
+}
+
+.candle {
+  background: repeating-linear-gradient(
+    45deg,#fff,#fff 5px,#ff9cbd 5px,#ff9cbd 10px
+  );
+  width: 13px;
+  height: 43px;
+  position: relative;
+  border-radius: 5px 5px 0 0;
+  border: none;
+  padding: 0;
+}
+
+.flame {
+  position: absolute;
+  width: 13px;
+  height: 20px;
+  top: -22px;
+  left: 0;
+  background: #ffad33;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 14px #ffb02e;
+  animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  to { transform: rotate(-45deg) scale(.8); }
+}
+
+.candle.off .flame {
+  display: none;
+}
+
+.cake-top {
+  position: absolute;
+  width: 200px;
+  height: 35px;
+  background: #ffb7d2;
+  border-radius: 50%;
+  top: 38px;
+  left: 5px;
+  z-index: 2;
+}
+
+.cake-body {
+  position: absolute;
+  top: 52px;
+  left: 5px;
+  width: 200px;
+  height: 105px;
+  background: #f5a5c5;
+  border-radius: 8px 8px 18px 18px;
+  box-shadow: inset 0 -12px #e88bb2;
+}
+
+.cake-body::before {
+  content: "♡  ♡  ♡";
+  position: absolute;
+  top: 35px;
+  width: 100%;
+  color: white;
+  font-size: 25px;
+}
+
+.cake-base {
+  position: absolute;
+  top: 150px;
+  left: 0;
+  width: 210px;
+  height: 20px;
+  background: #d87fa8;
+  border-radius: 50%;
+}
+
+#cake-text {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* FINAL */
+
+#finalMessage {
+  display: none;
+  padding: 35px 20px;
+  background: linear-gradient(145deg,#ffe1ec,#fff5f8);
+  border-radius: 25px;
+  max-width: 600px;
+  margin: 30px auto;
+  line-height: 2.2;
+  animation: reveal 1.5s;
+}
+
+footer {
+  background: #ffe3ed;
+  padding: 35px;
+  color: #b56b89;
+}
+
+/* FLOATING HEARTS */
+
+.floating {
+  position: fixed;
+  bottom: -50px;
+  pointer-events: none;
+  animation: rise linear forwards;
+  z-index: 100;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* CAKE CUTTING + PANDA BAND + FINAL QUESTION */
+#knifeStage, #pandaStage, #audioStage, #likeStage { display:none; }
+#knifeBtn { background:#c8799d; color:white; padding:13px 24px; border-radius:30px; margin:18px 5px; }
+#knife { display:inline-block; font-size:48px; cursor:pointer; transition:transform .8s; }
+#knife.cut { transform:rotate(-48deg) translate(-12px,18px); }
+.cake-cut .cake-body { clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+.cake-cut .cake-body:after {
+  content:""; position:absolute; top:0; left:50%; height:100%; width:5px;
+  background:#fff0f6; transform:rotate(12deg); box-shadow:0 0 5px #d77fa3;
+}
+.panda-band { display:flex; justify-content:center; flex-wrap:wrap; gap:15px; margin:20px auto; }
+.panda { background:#fff3f8; border:1px solid #f4c4d7; border-radius:20px; padding:15px 12px; min-width:115px; animation:pandaDance .55s infinite alternate ease-in-out; }
+.panda:nth-child(even) { animation-delay:.2s; }
+.panda-face { font-size:48px; display:block; }
+.instrument { font-size:30px; display:block; }
+@keyframes pandaDance { to { transform:translateY(-10px) rotate(3deg); } }
+#audioFile { max-width:100%; margin:14px auto; color:#92516f; }
+.audio-controls button { background:#e783aa; color:white; border-radius:25px; padding:12px 20px; margin:6px; }
+#likeStage { position:relative; overflow:hidden; min-height:250px; }
+.choice-btn { padding:13px 30px; border-radius:30px; margin:12px; color:white; background:#e783aa; }
+#noBtn { background:#b77b9a; position:relative; }
+#thankYou { display:none; margin:20px auto; padding:24px; border-radius:22px; background:#ffe4ef; font-size:24px; font-weight:600; color:#d65c91; }
+
+</style>
+</head>
+
+<body>
+
+<!-- PIN SCREEN -->
+
+<div id="login">
+  <div class="login-box">
+    <div style="font-size:60px">🎀</div>
+    <h1>Hey Motiii!</h1>
+    <p>A little birthday surprise is waiting for you 🌸</p>
+    <p>Enter your secret PIN to unlock it 💗</p>
+
+    <form id="loginForm">
+      <input
+        id="pin"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Unlock My Surprise 🔐</button>
+    </form>
+
+    <div id="error"></div>
+    <p style="margin-top:20px">Made with love ❤️</p>
+  </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="website">
+
+<section class="hero">
+  <div class="content">
+
+    <p class="subtitle">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
+
+    <div class="flower">🌸</div>
+
+    <h1>Happy Birthday<br>Motiii! 💗</h1>
+
+    <p>Today the world is a little more beautiful because of you. 🦋</p>
+
+    <div class="card">
+      <h2>Dear Motiii 🎀</h2>
+
+      Some people make ordinary moments
+      feel extraordinary.
+
+      And you are one of those people.
+
+      <br><br>
+
+      May your life be full of laughter,
+      beautiful memories, endless happiness
+      and everything your heart wishes for.
+
+      <br><br>
+
+      Never stop smiling.
+      You deserve all the magic in the world.
+
+      <br><br>
+
+      <b>Happy Birthday, My Special Person! ❤️</b>
+    </div>
+
+    <button class="main-btn" onclick="document.getElementById('secretSection').scrollIntoView({behavior:'smooth'})">
+      Explore Your Surprise ↓
+    </button>
+
+  </div>
+</section>
+
+<!-- SECRET LOVING WISHES -->
+
+<section class="section" id="secretSection">
+
+  <h2>💌 A Secret Just For You</h2>
+
+  <p>There is something special I want to tell you...</p>
+
+  <button class="main-btn" onclick="showSecret()">
+    💗 Open Secret Loving Wishes
+  </button>
+
+  <div class="hidden-message" id="secret">
+    <h2>My Little Secret ❤️</h2>
+
+    Motiii, you are someone who holds
+    a very special place in my heart.
+
+    <br><br>
+
+    Your smile is beautiful, your presence
+    is precious, and your happiness means
+    more than words can explain.
+
+    <br><br>
+
+    I may not always say it, but I genuinely
+    wish the best things in life for you.
+
+    <br><br>
+
+    Stay happy, stay blessed and keep
+    being the wonderful YOU! 🦋
+
+    <br><br>
+    <b>Sending you the biggest hug! 🤗💗</b>
+  </div>
+
+</section>
+
+<!-- BIRTHDAY CAKE -->
+
+<section class="section">
+
+  <h2>🎂 Make A Birthday Wish!</h2>
+
+  <div class="cake-area">
+
+    <p>Tap each candle to blow it out! 🕯️</p>
+
+    <div class="cake">
+
+      <div class="candle-row">
+        <button class="candle" aria-label="Blow out candle 1" onclick="blow(this)">
+          <span class="flame"></span>
+        </button>
+
+        <button class="candle" aria-label="Blow out candle 2" onclick="blow(this)">
+          <span class="flame"></span>
+        </button>
+
+        <button class="candle" aria-label="Blow out candle 3" onclick="blow(this)">
+          <span class="flame"></span>
+        </button>
+
+        <button class="candle" aria-label="Blow out candle 4" onclick="blow(this)">
+          <span class="flame"></span>
+        </button>
+
+        <button class="candle" aria-label="Blow out candle 5" onclick="blow(this)">
+          <span class="flame"></span>
+        </button>
+      </div>
+
+      <div class="cake-top"></div>
+      <div class="cake-body"></div>
+      <div class="cake-base"></div>
+
+    </div>
+
+    <div id="cake-text">
+      Make a wish, Motiii! ✨
+      <br>
+      Blow out all 5 candles.
+    </div>
+
+    <div id="knifeStage">
+      <p>All candles are off! Now let's cut your birthday cake. 🎂</p>
+      <button id="knifeBtn" onclick="cutCake()"><span id="knife">🔪</span> Touch the knife to cut the cake</button>
+    </div>
+
+    <div id="pandaStage">
+      <h2>Surprise! The panda band is here! 🐼🎶</h2>
+      <p>Four little pandas are playing a birthday tune for you!</p>
+      <div class="panda-band">
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🎸</span>Guitar Panda</div>
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🥁</span>Drum Panda</div>
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🎹</span>Piano Panda</div>
+        <div class="panda"><span class="panda-face">🐼</span><span class="instrument">🎺</span>Trumpet Panda</div>
+      </div>
+    </div>
+
+    <div id="audioStage" class="card">
+      <h2>🎵 Add a Special Audio</h2>
+      <p>Choose a song or voice note from your device, then press play.</p>
+      <input id="audioFile" type="file" accept="audio/*">
+      <div class="audio-controls">
+        <button type="button" onclick="toggleAudio()" id="audioToggle">▶ Play</button>
+        <button type="button" onclick="stopAudio()">■ Stop</button>
+      </div>
+      <audio id="birthdayAudio"></audio>
+      <p id="audioStatus">No audio selected yet.</p>
+    </div>
+
+    <button class="main-btn" onclick="resetCake()">
+      🔥 Light Candles Again
+    </button>
+
+  </div>
+
+</section>
+
+<!-- FINAL HEART WISHES -->
+
+<section class="section">
+
+  <h2>💝 One Last Surprise</h2>
+
+  <p>Save this little moment in your heart...</p>
+
+  <button class="main-btn" onclick="finalWish()">
+    ❤️ Open My Heartfelt Wishes
+  </button>
+
+  <div id="finalMessage">
+
+    <div style="font-size:65px">💖</div>
+
+    <h2>For You, Motiii!</h2>
+
+    On your special day, I just want to
+    remind you how precious you are.
+
+    <br><br>
+
+    May every sunrise bring you hope,
+    every sunset bring you peace,
+    and every moment bring you a reason to smile.
+
+    <br><br>
+
+    No matter what happens, never forget
+    that you deserve happiness, love and
+    beautiful things.
+
+    <br><br>
+
+    <h2>HAPPY BIRTHDAY MOTIII! 🎂</h2>
+
+    <div style="font-size:35px">🌸 🦋 💗 🎀 ❤️</div>
+
+    <p><b>With lots of love, just for you.</b></p>
+
+  </div>
+
+</section>
+
+<section class="section" id="likeStage">
+  <h2>💗 Kya Ye tumhe Pasand aaya?</h2>
+  <p>Your answer means a lot to me, Motiii! 🌸</p>
+  <button class="choice-btn" onclick="sayYes()">Yes 💖</button>
+  <button class="choice-btn" id="noBtn" onclick="moveNo()">No 🙈</button>
+  <div id="thankYou">Thank you princess👸💗</div>
+</section>
+
+<footer>
+  Made with endless love ❤️<br>
+  A little world created just for Motiii 🌸
+  <br><br>
+  © Birthday Surprise
+</footer>
+
+</div>
+
+<script>
+
+// PIN LOGIN
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let enteredPIN = document.getElementById("pin").value;
+
+  if(enteredPIN === "2010") {
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("website").style.display = "block";
+
+    createHearts(25);
+
+  } else {
+
+    document.getElementById("error").innerText =
+      "Oops! Wrong PIN. Try again, Motiii 💗";
+
+    document.getElementById("pin").value = "";
+  }
+});
+
+// FLOATING HEARTS
+
+function createHearts(number) {
+
+  const emojis = ["❤️","💗","🌸","🦋","💕","✨","🎀"];
+
+  for(let i=0; i<number; i++) {
+
+    let heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML =
+      emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20+Math.random()*25)+"px";
+    heart.style.animationDuration =
+      (4+Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),9000);
+  }
+}
+
+// SECRET WISHES
+
+function showSecret() {
+
+  let secret = document.getElementById("secret");
+
+  secret.style.display = "block";
+
+  createHearts(20);
+
+  secret.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+// CAKE CANDLES
+
+let blown = 0;
+
+function blow(candle) {
+
+  if(candle.classList.contains("off")) return;
+
+  candle.classList.add("off");
+  blown++;
+
+  createHearts(4);
+
+  if(blown === 5) {
+
+    document.getElementById("cake-text").innerHTML =
+      "🎉 All candles are off! 🎉<br>" +
+      "Your wish is on its way, Motiii! 💗";
+    document.getElementById("knifeStage").style.display = "block";
+    document.getElementById("knifeStage").scrollIntoView({behavior:"smooth", block:"center"});
+    createHearts(35);
+  } else {
+
+    document.getElementById("cake-text").innerHTML =
+      "Beautiful! " + (5-blown) +
+      " candles left! ✨";
+  }
+}
+
+// RELIGHT CAKE
+
+function resetCake() {
+
+  document.querySelectorAll(".candle").forEach(candle => {
+    candle.classList.remove("off");
+  });
+
+  blown = 0;
+  document.getElementById("knifeStage").style.display = "none";
+  document.getElementById("pandaStage").style.display = "none";
+  document.getElementById("audioStage").style.display = "none";
+  document.getElementById("knife").classList.remove("cut");
+  document.getElementById("knifeBtn").disabled = false;
+  document.getElementById("knifeBtn").innerHTML = '<span id="knife">🔪</span> Touch the knife to cut the cake';
+  document.querySelector(".cake").classList.remove("cake-cut");
+  stopAudio();
+
+  document.getElementById("cake-text").innerHTML =
+    "Make a wish, Motiii! ✨<br>Blow out all 5 candles.";
+}
+
+// FINAL WISH
+
+function finalWish() {
+
+  let final = document.getElementById("finalMessage");
+
+  final.style.display = "block";
+
+  createHearts(60);
+
+  final.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+
+// CUT THE CAKE, THEN INTRODUCE THE PANDA BAND
+function cutCake() {
+  if (blown !== 5) return;
+  const knife = document.getElementById("knife");
+  knife.classList.add("cut");
+  document.querySelector(".cake").classList.add("cake-cut");
+  document.getElementById("knifeBtn").disabled = true;
+  document.getElementById("knifeBtn").innerText = "Cake cut! 💗";
+  document.getElementById("cake-text").innerHTML = "Yay! The birthday cake is cut! 🍰";
+  createHearts(25);
+  setTimeout(() => {
+    document.getElementById("pandaStage").style.display = "block";
+    document.getElementById("pandaStage").scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(() => {
+      document.getElementById("audioStage").style.display = "block";
+      document.getElementById("audioStage").scrollIntoView({behavior:"smooth", block:"center"});
+    }, 2200);
+  }, 1000);
+}
+
+// LET THE VISITOR ADD AND CONTROL THEIR OWN AUDIO FILE
+let currentAudioUrl = null;
+document.getElementById("audioFile").addEventListener("change", function() {
+  const audio = document.getElementById("birthdayAudio");
+  if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+  if (!this.files || !this.files[0]) return;
+  currentAudioUrl = URL.createObjectURL(this.files[0]);
+  audio.src = currentAudioUrl;
+  document.getElementById("audioStatus").innerText = "Ready: " + this.files[0].name;
+  document.getElementById("audioToggle").innerText = "▶ Play";
+});
+function toggleAudio() {
+  const audio = document.getElementById("birthdayAudio");
+  if (!audio.src) {
+    document.getElementById("audioStatus").innerText = "Please choose an audio file first. 🎵";
+    document.getElementById("audioFile").click();
+    return;
+  }
+  if (audio.paused) {
+    audio.play().then(() => {
+      document.getElementById("audioToggle").innerText = "Ⅱ Pause";
+      document.getElementById("audioStatus").innerText = "Now playing your special audio 💗";
+    }).catch(() => {
+      document.getElementById("audioStatus").innerText = "Audio could not be played. Please choose another file.";
+    });
+  } else {
+    audio.pause();
+    document.getElementById("audioToggle").innerText = "▶ Play";
+    document.getElementById("audioStatus").innerText = "Audio paused.";
+  }
+}
+function stopAudio() {
+  const audio = document.getElementById("birthdayAudio");
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+    document.getElementById("audioToggle").innerText = "▶ Play";
+  }
+}
+document.getElementById("birthdayAudio").addEventListener("ended", () => {
+  document.getElementById("audioToggle").innerText = "▶ Play";
+  document.getElementById("audioStatus").innerText = "Audio finished. Hope you loved it! 💕";
+});
+
+// PLAYFUL NO BUTTON AND HAPPY YES MESSAGE
+function moveNo() {
+  const stage = document.getElementById("likeStage");
+  const btn = document.getElementById("noBtn");
+  const maxX = Math.max(0, stage.clientWidth - btn.offsetWidth - 20);
+  const maxY = Math.max(0, stage.clientHeight - btn.offsetHeight - 20);
+  btn.style.position = "absolute";
+  btn.style.left = (10 + Math.random() * maxX) + "px";
+  btn.style.top = (90 + Math.random() * Math.max(0, maxY - 90)) + "px";
+}
+function sayYes() {
+  document.getElementById("thankYou").style.display = "block";
+  document.getElementById("noBtn").style.display = "none";
+  createHearts(45);
+  document.getElementById("thankYou").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+// AMBIENT FLOWERS
+
+setInterval(() => {
+
+  if(document.getElementById("website").style.display === "block") {
+    createHearts(2);
+  }
+
+},1500);
+
+</script>
+
+</body>
+</html>
