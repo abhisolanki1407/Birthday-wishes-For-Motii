@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise 🎀</title>
+<style>
+:root{
+ --blue:#b9e5f5;--blue2:#dff4fb;--pink:#f6a5bd;--pink2:#ffe0e9;
+ --ink:#5b5361;--paper:#fffdfd;--stripe:#d8eff8;--accent:#e87598;
+}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(135deg,#e8f7fc,#fff0f5);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+#app{min-height:100vh;display:grid;place-items:center;padding:22px}
+.screen{display:none;width:min(900px,100%);min-height:570px;position:relative;overflow:hidden;border:8px solid white;border-radius:22px;box-shadow:0 18px 55px #7997a733;background:var(--paper)}
+.screen.active{display:block;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stripes{background:repeating-linear-gradient(90deg,#fff 0 26px,var(--stripe) 26px 52px)}
+.dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#f4a3bb 1.5px,transparent 1.5px);background-size:26px 26px;opacity:.28}
+.center{min-height:554px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px;position:relative;z-index:1}
+h1{font-size:clamp(2.4rem,7vw,4.8rem);color:#e56f93;margin:8px 0;text-shadow:2px 3px #fff}
+h2{color:#6ba9c3;font-size:clamp(1.7rem,4vw,2.5rem);margin:8px}
+p{line-height:1.65}
+.couple{font-size:5.3rem;filter:drop-shadow(0 5px 2px #8bb4c044);margin:8px}
+.kicker{letter-spacing:2px;text-transform:uppercase;font: bold 11px Arial;color:#8bb8c9}
+.btn{padding:12px 27px;border-radius:30px;background:var(--accent);color:white;font:bold 15px Arial;box-shadow:0 5px 0 #c95c7b;margin:8px;transition:.2s}
+.btn:hover,.tile:hover{transform:translateY(-3px)}
+.btn.alt{background:#80bfd7;box-shadow:0 5px 0 #589db8}
+.tiny{font:12px Arial;color:#9b8e9a}
+.top{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#ffffffd9;border-bottom:2px dashed #efb2c5;position:relative;z-index:2}
+.brand{font:bold 13px Arial;letter-spacing:1px;color:#75abc1}
+.back{background:#fff;border:1px solid #cce6ef;color:#689eb4;padding:8px 13px;border-radius:20px}
+.page{padding:25px 28px;position:relative;z-index:1}
+.menu-title{text-align:center;margin:18px 0 26px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:650px;margin:35px auto}
+.tile{background:#fff;border:2px solid #f4c4d2;border-radius:18px;padding:24px 10px;min-height:150px;color:#806e7c;box-shadow:0 8px 18px #9ebac522;transition:.2s}
+.tile .emoji{font-size:3.2rem;display:block;margin-bottom:12px}
+.tile b{font: bold 13px Arial;letter-spacing:1px}
+.panel{background:#fff;border:2px dashed #eaa9be;border-radius:18px;padding:22px;max-width:720px;margin:20px auto;text-align:center;box-shadow:0 8px 24px #8aaabb22}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto;max-width:700px}
+.photo{height:185px;border:6px solid white;box-shadow:0 3px 12px #6c91a333;background:#eaf7fb;overflow:hidden;transform:rotate(var(--tilt))}
+.photo img{width:100%;height:100%;object-fit:cover}
+.placeholder{height:100%;display:grid;place-items:center;color:#83b2c6;font:13px Arial;text-align:center;padding:10px}
+.letter{max-width:580px;margin:20px auto;background:#fff9fb;border:1px solid #f1c2d0;padding:30px 34px;line-height:1.9;text-align:left;box-shadow:0 6px 20px #c9a6b333}
+.letter h2{text-align:center;font-family:cursive;color:#e87598}
+.player{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;margin:20px}
+.player button{border-radius:50%;width:48px;height:48px;background:#8bc6dc;color:white;font-size:20px}
+.footer{text-align:center;color:#a99aa5;font:11px Arial;padding:14px}
+.star{position:absolute;color:#e9a0b8;font-size:24px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(15deg)}}
+@media(max-width:600px){.screen{min-height:600px}.center{min-height:584px;padding:22px}.tiles{gap:9px}.tile{padding:18px 5px;min-height:125px}.tile .emoji{font-size:2.5rem}.page{padding:20px 14px}.gallery{grid-template-columns:repeat(2,1fr)}.photo{height:145px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <section id="welcome" class="screen active stripes">
+  <div class="dots"></div><span class="star" style="top:10%;left:9%">♡</span><span class="star" style="right:10%;top:17%">✦</span>
+  <div class="center">
+   <div class="kicker">a tiny surprise made with love</div>
+   <div class="couple">🐻‍❄️ 🧸</div>
+   <h2 id="welcomeTitle">I made something special for you...</h2>
+   <p id="welcomeText">Would you like to open your birthday surprise?</p>
+   <div><button class="btn" onclick="openSurprise()">YES!! 💗</button><button class="btn alt" onclick="tease()">NO 🙈</button></div>
+   <div class="tiny" id="teaseText">psst... the surprise is waiting!</div>
+  </div>
+ </section>
+
+ <section id="home" class="screen stripes">
+  <div class="dots"></div><div class="top"><span class="brand">♡ A LITTLE BIRTHDAY WORLD ♡</span><button class="back" onclick="go('welcome')">↶ Start</button></div>
+  <div class="center">
+   <div class="couple" style="font-size:3.7rem">🎀 🧸 🎂</div>
+   <div class="kicker">today is all about you</div><h1 id="birthdayHeading">Happy Birthday!</h1>
+   <p id="homeMessage">A little corner of the internet made just for you. Pick a present below ♡</p>
+   <button class="btn" onclick="go('menu')">OPEN YOUR GIFTS ✨</button>
+  </div><div class="footer">made with ♡, just for you</div>
+ </section>
+
+ <section id="menu" class="screen stripes">
+  <div class="dots"></div><div class="top"><span class="brand">♡ YOUR SURPRISES</span><button class="back" onclick="go('home')">← Back</button></div>
+  <div class="page"><div class="menu-title"><div class="kicker">click a little present</div><h2>What shall we open first? 💌</h2></div>
+   <div class="tiles">
+    <button class="tile" onclick="go('gallery')"><span class="emoji">📸</span><b>OUR MEMORIES</b></button>
+    <button class="tile" onclick="go('letter')"><span class="emoji">💌</span><b>A LETTER FOR YOU</b></button>
+    <button class="tile" onclick="go('music')"><span class="emoji">🎧</span><b>A LITTLE SONG</b></button>
+   </div><p class="tiny" style="text-align:center">There is love hidden in every little corner ♡</p>
+  </div>
+ </section>
+
+ <section id="gallery" class="screen stripes">
+  <div class="dots"></div><div class="top"><span class="brand">♡ OUR LITTLE MOMENTS</span><button class="back" onclick="go('menu')">← Gifts</button></div>
+  <div class="page"><div class="menu-title"><div class="kicker">memories i want to keep</div><h2>My favourite moments 📷</h2><p class="tiny">Replace the sample photos with your own in the CUSTOMIZE section.</p></div>
+   <div class="gallery" id="galleryGrid"></div>
+   <div style="text-align:center"><button class="btn alt" onclick="go('menu')">BACK TO GIFTS</button></div>
+  </div>
+ </section>
+
+ <section id="letter" class="screen stripes">
+  <div class="dots"></div><div class="top"><span class="brand">♡ A NOTE FROM MY HEART</span><button class="back" onclick="go('menu')">← Gifts</button></div>
+  <div class="page"><div class="letter"><h2>To my favourite person, ♡</h2><div id="letterBody"></div><p style="text-align:right;color:#df7f9e">With all my love,<br><b id="signature">Your person ♡</b></p></div>
+   <div style="text-align:center"><button class="btn alt" onclick="go('menu')">BACK TO GIFTS</button></div>
+  </div>
+ </section>
+
+ <section id="music" class="screen stripes">
+  <div class="dots"></div><div class="top"><span class="brand">♡ A SONG FOR YOU</span><button class="back" onclick="go('menu')">← Gifts</button></div>
+  <div class="center"><div class="couple">🎶 💗 🎶</div><div class="kicker">press play and make a wish</div><h2 id="songTitle">Your birthday soundtrack</h2>
+   <p id="songCaption">A little song to make your day sweeter.</p>
+   <div class="player"><button onclick="toggleMusic()" id="playBtn">▶</button><span class="tiny" id="musicStatus">Add an audio file to play your song</span></div>
+   <audio id="audio" controls style="width:min(360px,90%);display:none"></audio>
+   <div><button class="btn alt" onclick="go('menu')">BACK TO GIFTS</button></div>
+  </div>
+ </section>
+</div>
+<script>
+/* ===================== CUSTOMIZE YOUR WEBSITE HERE =====================
+   Change the text, names, photos and music below. Keep the quotation marks.
+   Photos: use image URLs, or local filenames beside this HTML file.
+   Music: put your audio filename/URL in musicFile (example: "our-song.mp3").
+======================================================================== */
+const CUSTOMIZE = {
+  birthdayPerson: "Your favourite human",
+  fromName: "Your person ♡",
+  welcomeTitle: "I made something special for you...",
+  welcomeText: "Would you like to open your birthday surprise?",
+  homeMessage: "A little corner of the internet made just for you. Pick a present below ♡",
+  letter: `Happy birthday, my love! 💗
+
+I hope today reminds you how special you are and how much happiness you bring into my life. Thank you for all the little moments, the laughter, and the memories that mean so much to me.
+
+You deserve all the love, peace, laughter and beautiful things in this world. May this new year of your life be as wonderful as you are.
+
+Keep smiling, keep shining, and never forget how loved you are. Here's to many more memories together. ♡`,
+  photos: [
+    "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=700",
+    "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700",
+    "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700",
+    "https://images.unsplash.com/photo-1529636798458-92182e662485?w=700",
+    "https://images.unsplash.com/photo-1516589091380-5d8e87df6999?w=700",
+    "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700"
+  ],
+  musicTitle: "Your birthday soundtrack 🎀",
+  musicCaption: "A little song to make your day sweeter.",
+  musicFile: "" // e.g. "birthday-song.mp3"
+};
+/* ======================= END CUSTOMIZATION ======================= */
+
+document.getElementById('welcomeTitle').textContent=CUSTOMIZE.welcomeTitle;
+document.getElementById('welcomeText').textContent=CUSTOMIZE.welcomeText;
+document.getElementById('birthdayHeading').textContent=`Happy Birthday, ${CUSTOMIZE.birthdayPerson}!`;
+document.getElementById('homeMessage').textContent=CUSTOMIZE.homeMessage;
+document.getElementById('letterBody').innerHTML=CUSTOMIZE.letter.split('\n\n').map(p=>`<p>${escapeHTML(p).replace(/\n/g,'<br>')}</p>`).join('');
+document.getElementById('signature').textContent=CUSTOMIZE.fromName;
+document.getElementById('songTitle').textContent=CUSTOMIZE.musicTitle;
+document.getElementById('songCaption').textContent=CUSTOMIZE.musicCaption;
+document.getElementById('galleryGrid').innerHTML=CUSTOMIZE.photos.map((src,i)=>`<div class="photo" style="--tilt:${i%2?2:-2}deg"><img src="${escapeAttr(src)}" alt="Memory ${i+1}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="placeholder" style="display:none">Add your photo here ♡</div></div>`).join('');
+const audio=document.getElementById('audio');
+if(CUSTOMIZE.musicFile){audio.src=CUSTOMIZE.musicFile;audio.style.display='block';document.getElementById('musicStatus').textContent='Your song is ready ♡'}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(s){return escapeHTML(s)}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function openSurprise(){go('home')}
+function tease(){const t=document.getElementById('teaseText');t.textContent='Are you sure? 🥺 Try that YES button...';}
+function toggleMusic(){if(!audio.src){document.getElementById('musicStatus').textContent='Add your music file in CUSTOMIZE at the top of the script ♡';return}if(audio.paused){audio.play();document.getElementById('playBtn').textContent='Ⅱ'}else{audio.pause();document.getElementById('playBtn').textContent='▶'}}
+audio.addEventListener('ended',()=>document.getElementById('playBtn').textContent='▶');
+</script>
+</body>
+</html>
