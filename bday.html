@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise 🎀</title>
+<style>
+:root{--blue:#dcecf4;--blue2:#b9d5e4;--ink:#536d7c;--pink:#f27b9b;--paper:#fffdfb}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#d7e8f1,#f7eaf0);font-family:Georgia,serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}.topnote{text-align:center;background:#20232a;color:#fff;padding:10px 12px;font:600 13px Arial;letter-spacing:.2px}
+.toolbar{position:sticky;top:0;z-index:20;background:#fffdf2eF;backdrop-filter:blur(8px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #d7c9ad}
+.toolbar button,.smallbtn{border:1px solid #c9d9e2;background:#fff;border-radius:22px;padding:8px 13px;color:#526e7c;font:600 12px Arial}
+.toolbar button:hover,.smallbtn:hover{background:#e8f3f8}.page{width:min(960px,94vw);min-height:620px;margin:22px auto;background:repeating-linear-gradient(90deg,#fff 0 26px,#e6f0f5 26px 52px);border:9px solid #fff;outline:1px solid #d7c9ad;box-shadow:0 12px 35px #647d8b33;position:relative;overflow:hidden;padding:38px 30px}
+.page:before{content:"";position:absolute;inset:10px;border:1px dashed #efb5c3;pointer-events:none}
+.stars{position:absolute;color:#e9b94e;font-size:25px;opacity:.9}.s1{top:25px;left:7%}.s2{top:45px;right:8%}.s3{bottom:22px;right:12%}.s4{bottom:35px;left:8%}
+h1,h2,p{position:relative}h1{font-size:clamp(38px,7vw,70px);color:var(--pink);text-align:center;font-weight:normal;font-style:italic;margin:32px 0 12px;text-shadow:1px 2px #fff}
+.subtitle{text-align:center;font:600 13px Arial;letter-spacing:3px;color:#7895a3;text-transform:uppercase}
+.decor{font-size:38px;text-align:center;margin:20px}
+.prompt{display:grid;place-items:center;min-height:80vh;padding:20px}.promptcard{width:min(520px,95vw);background:#fff9;border:2px solid white;border-radius:28px;padding:28px;text-align:center;box-shadow:0 15px 40px #58738633}
+.promptcard h2{color:#c96d83;font-size:27px;font-style:italic;font-weight:normal}.bear{font-size:76px;margin:12px}.yesno{display:flex;gap:12px;justify-content:center}.yesno button{border:0;border-radius:25px;padding:12px 28px;background:#f29ab0;color:white;font-weight:bold}.yesno button:last-child{background:#d28a68}
+.hidden{display:none!important}.hub{display:flex;justify-content:center;align-items:center;gap:clamp(22px,8vw,90px);flex-wrap:wrap;margin:80px auto 35px}.tile{border:0;background:transparent;font-size:52px;transition:.2s;filter:drop-shadow(2px 4px 2px #7895a344)}.tile:hover{transform:translateY(-7px) rotate(-5deg)}.hint{text-align:center;color:#c96d83;font:italic 18px Georgia;margin-top:15px}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:28px auto;max-width:760px}.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border:9px solid white;box-shadow:0 5px 18px #50677733;background:#dceaf0}.copy{background:#fffdf2dd;padding:20px;border:1px solid #ead8d0;line-height:1.7;min-height:220px}.copy h2{color:var(--pink);font-size:32px;font-style:italic;font-weight:normal;margin-top:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px auto;max-width:760px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border:6px solid white;box-shadow:0 3px 10px #526e7c33;background:#dceaf0}
+.letter{max-width:680px;margin:35px auto;background:#fffdf3e8;padding:30px;border:1px solid #e9d4c7;box-shadow:0 5px 20px #526e7c22;line-height:1.8}.letter h2{text-align:center;color:var(--pink);font-style:italic;font-weight:normal;font-size:35px}
+.modal{position:fixed;inset:0;background:#172a35aa;display:grid;place-items:center;z-index:40;padding:18px}.modalbox{background:#fffdf8;border-radius:20px;padding:25px;max-width:620px;width:100%;max-height:85vh;overflow:auto;position:relative}.modalbox h2{color:var(--pink);font-weight:normal}.close{float:right;border:0;background:#f5e2e8;border-radius:50%;width:32px;height:32px}.modalimg{width:100%;max-height:55vh;object-fit:contain;background:#e8f1f5}.editpanel{display:none;background:#f4f9fb;border:1px solid #c9dce5;padding:12px;border-radius:12px;margin:12px 0;font:13px Arial}.editing .editpanel{display:block}.editpanel label{display:block;margin:8px 0}.editpanel input,.editpanel textarea{width:100%;padding:8px;border:1px solid #c4d5df;border-radius:8px}.editpanel textarea{min-height:65px}.editing [contenteditable=true]{outline:2px dashed #e58da7;outline-offset:3px}
+footer{text-align:center;padding:25px;color:#7895a3;font:12px Arial}
+@media(max-width:620px){.page{padding:30px 17px;min-height:570px}.content{grid-template-columns:1fr}.photo{max-height:390px}.gallery{grid-template-columns:repeat(2,1fr)}.hub{margin:55px auto}.tile{font-size:46px}.letter{padding:20px}}
+</style>
+</head>
+<body>
+<div class="topnote">This may be the cutest way to wish someone a happy birthday 🎂💗</div>
+<div class="toolbar">
+ <button id="editBtn">✏️ Edit website</button><button id="saveBtn">💾 Save changes</button><button id="resetBtn">↺ Reset</button><button id="downloadBtn">⬇ Download HTML</button>
+</div>
+<section class="prompt" id="intro">
+ <div class="promptcard">
+  <div class="bear">🐻‍❄️ 💗 🧸</div>
+  <h2 data-edit>I made something special for you… do you wanna see it?</h2>
+  <div class="yesno"><button onclick="enterSite()">YES 💗</button><button onclick="nope()">NO 🙈</button></div>
+  <p id="noText" style="color:#c96d83;font-style:italic"></p>
+ </div>
+</section>
+<main id="site" class="hidden">
+ <section class="page" id="home">
+  <span class="stars s1">✦</span><span class="stars s2">✧</span><span class="stars s3">✦</span><span class="stars s4">✧</span>
+  <h1 data-edit>Happy Birthday</h1><p class="subtitle" data-edit>To my favourite human ♡</p>
+  <div class="decor">🐻‍❄️ 🎀 🧸</div>
+  <p class="hint" data-edit>CLICK ON ANY ITEM TO OPEN</p>
+  <div class="hub">
+   <button class="tile" title="Our photos" onclick="openModal('photos')">📸</button>
+   <button class="tile" title="A little letter" onclick="openModal('letter')">💌</button>
+   <button class="tile" title="Our song" onclick="openModal('song')">📼</button>
+  </div>
+  <div class="editpanel">
+   <strong>Personalize this page</strong>
+   <label>Birthday person's name <input id="nameInput" placeholder="Their name" oninput="document.querySelector('.subtitle').textContent='To '+(this.value||'my favourite human')+' ♡'"></label>
+   <label>Background colour <input type="color" id="bgInput" value="#dcecf4" onchange="document.documentElement.style.setProperty('--blue',this.value);document.querySelectorAll('.page').forEach(p=>p.style.backgroundColor=this.value)"></label>
+  </div>
+ </section>
+ <section class="page">
+  <span class="stars s1">✦</span><span class="stars s3">✧</span>
+  <h1 data-edit>Our little memories</h1><p class="subtitle" data-edit>the moments I keep close</p>
+  <div class="gallery">
+   <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600" alt="Memory 1" onclick="viewImage(this)">
+   <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=600" alt="Memory 2" onclick="viewImage(this)">
+   <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=600" alt="Memory 3" onclick="viewImage(this)">
+  </div>
+  <div class="editpanel"><strong>Change gallery photos</strong><p>Choose a photo for each frame. Your images stay in this browser when you save.</p>
+   <label>Photo 1 <input type="file" accept="image/*" onchange="uploadTo(this,document.querySelectorAll('.gallery img')[0])"></label>
+   <label>Photo 2 <input type="file" accept="image/*" onchange="uploadTo(this,document.querySelectorAll('.gallery img')[1])"></label>
+   <label>Photo 3 <input type="file" accept="image/*" onchange="uploadTo(this,document.querySelectorAll('.gallery img')[2])"></label>
+   <button class="smallbtn" onclick="addPhoto()">＋ Add another photo</button>
+  </div>
+ </section>
+ <section class="page">
+  <span class="stars s1">✦</span><span class="stars s2">✧</span>
+  <h1 data-edit>A little love note</h1><p class="subtitle" data-edit>just for you</p>
+  <div class="content">
+   <img class="photo" src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=800" alt="A favourite photo" onclick="viewImage(this)">
+   <div class="copy"><h2 data-edit>Hey birthday star,</h2><p data-edit>Happy birthday to the person who makes ordinary days feel a little more magical. I hope this new chapter brings you soft mornings, loud laughter, beautiful surprises, and all the love your heart can hold.</p><p data-edit>Thank you for being you. You deserve the whole universe and more. ♡</p><p data-edit>With lots of love,<br>Your favourite person 🎀</p></div>
+  </div>
+  <div class="editpanel"><strong>Edit your letter photo</strong><input type="file" accept="image/*" onchange="uploadTo(this,document.querySelector('.content .photo'))"></div>
+ </section>
+ <section class="page">
+  <h1 data-edit>One last little surprise</h1><p class="subtitle" data-edit>press play and enjoy your day</p>
+  <div class="letter"><h2 data-edit>🎵 A song for you 🎵</h2><p data-edit>Replace this with a song that reminds you of them. Add an audio file below to make the player work.</p><audio id="audio" controls style="width:100%"></audio>
+  <div class="editpanel"><label>Choose an audio file <input type="file" accept="audio/*" onchange="document.getElementById('audio').src=URL.createObjectURL(this.files[0])"></label></div></div>
+  <div class="letter"><h2 data-edit>Make a wish ✨</h2><p data-edit>May every little wish you make find its way to you. Keep shining, keep smiling, and never forget how loved you are.</p></div>
+ </section>
+</main>
+<div class="modal hidden" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div>
+<footer>Made with ♡ and a little bit of magic</footer>
+<script>
+let editing=false;
+function enterSite(){document.getElementById('intro').classList.add('hidden');document.getElementById('site').classList.remove('hidden');window.scrollTo(0,0)}
+function nope(){document.getElementById('noText').textContent='Awww, try the YES button 🥺💗'}
+function openModal(type){let b=document.getElementById('modalBody');if(type==='photos')b.innerHTML='<h2>Our favourite moments 📸</h2><p>Scroll down to see the memories gallery. Tap any photo to view it bigger.</p><button class="smallbtn" onclick="closeModal();document.querySelectorAll(\'.gallery img\')[0].scrollIntoView({behavior:\'smooth\'})">See memories</button>';if(type==='letter')b.innerHTML='<h2>A tiny note for you 💌</h2><p>There are a million things I could say, but the most important is this: I am so glad you exist. Happy birthday, lovely human. ♡</p><button class="smallbtn" onclick="closeModal();document.querySelectorAll(\'.page\')[2].scrollIntoView({behavior:\'smooth\'})">Read the full letter</button>';if(type==='song')b.innerHTML='<h2>Our song 📼</h2><p>Press play on the music player below the letter. Add your own audio in Edit website mode.</p><button class="smallbtn" onclick="closeModal();document.querySelectorAll(\'.page\')[3].scrollIntoView({behavior:\'smooth\'})">Go to music</button>';document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function viewImage(img){document.getElementById('modalBody').innerHTML='<img class="modalimg" src="'+img.src+'"><p style="text-align:center">A memory to keep forever ♡</p>';document.getElementById('modal').classList.remove('hidden')}
+function uploadTo(input,img){if(input.files&&input.files[0]){let r=new FileReader();r.onload=e=>{img.src=e.target.result;saveState()};r.readAsDataURL(input.files[0])}}
+function addPhoto(){let img=document.createElement('img');img.src='https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=600';img.alt='New memory';img.onclick=()=>viewImage(img);document.querySelector('.gallery').appendChild(img);let label=document.createElement('label');label.textContent='New photo '+document.querySelectorAll('.gallery img').length+' ';let inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>uploadTo(inp,img);label.appendChild(inp);document.querySelector('.gallery').nextElementSibling.appendChild(label)}
+document.getElementById('editBtn').onclick=()=>{editing=!editing;document.body.classList.toggle('editing',editing);document.getElementById('editBtn').textContent=editing?'✓ Done editing':'✏️ Edit website';document.querySelectorAll('[data-edit]').forEach(el=>el.contentEditable=editing?'true':'false')};
+function saveState(){let data={texts:[...document.querySelectorAll('[data-edit]')].map(x=>x.innerHTML),images:[...document.querySelectorAll('.gallery img,.content .photo')].map(x=>x.src),subtitle:document.querySelector('.subtitle').textContent};localStorage.setItem('birthdaySite',JSON.stringify(data))}
+document.getElementById('saveBtn').onclick=()=>{saveState();alert('Saved on this device/browser 💗')};
+function loadState(){try{let d=JSON.parse(localStorage.getItem('birthdaySite'));if(!d)return;document.querySelectorAll('[data-edit]').forEach((x,i)=>{if(d.texts[i]!==undefined)x.innerHTML=d.texts[i]});document.querySelectorAll('.gallery img,.content .photo').forEach((x,i)=>{if(d.images[i])x.src=d.images[i]})}catch(e){}}
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset saved changes in this browser?')){localStorage.removeItem('birthdaySite');location.reload()}};
+document.getElementById('downloadBtn').onclick=()=>{saveState();let clone=document.documentElement.cloneNode(true);clone.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));let source='<!DOCTYPE html>\n'+clone.outerHTML;let blob=new Blob([source],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='birthday-surprise.html';a.click();URL.revokeObjectURL(a.href)};
+loadState();
+</script>
+</body></html>
